@@ -325,7 +325,7 @@ chrome.runtime.onStartup.addListener(() => {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     (async () => {
-        const { speakerAliases } = await chrome.storage.session.get('speakerAliases');
+        const { speakerAliases } = await chrome.storage.local.get('speakerAliases');
 
         switch (message.message) {
             case 'save_session_history':

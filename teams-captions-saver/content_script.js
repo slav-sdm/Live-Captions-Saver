@@ -609,7 +609,7 @@ async function startCaptureSession() {
 
     console.log("New caption session detected. Starting capture.");
     transcriptArray.length = 0;
-    chrome.storage.session.remove('speakerAliases');
+    // speakerAliases are stored in chrome.storage.local and persist across sessions
 
     capturing = true;
     meetingTitleOnStart = document.title;

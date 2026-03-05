@@ -154,7 +154,7 @@ async function renderSpeakerAliases(tab) {
             return;
         }
 
-        const { speakerAliases = {} } = await chrome.storage.session.get('speakerAliases');
+        const { speakerAliases = {} } = await chrome.storage.local.get('speakerAliases');
         speakerAliasList.innerHTML = ''; // Clear existing
 
         response.speakers.forEach(speaker => {
@@ -398,9 +398,9 @@ function setupEventListeners() {
         if (e.target.tagName === 'INPUT') {
             const { originalName } = e.target.dataset;
             const newAlias = e.target.value.trim();
-            const { speakerAliases = {} } = await chrome.storage.session.get('speakerAliases');
+            const { speakerAliases = {} } = await chrome.storage.local.get('speakerAliases');
             speakerAliases[originalName] = newAlias;
-            await chrome.storage.session.set({ speakerAliases });
+            await chrome.storage.local.set({ speakerAliases });
         }
     });
 
@@ -491,7 +491,7 @@ async function handleCopy(target) {
     try {
         const response = await chrome.tabs.sendMessage(tab.id, { message: "get_transcript_for_copying" });
         if (response?.transcriptArray) {
-            const { speakerAliases = {} } = await chrome.storage.session.get('speakerAliases');
+            const { speakerAliases = {} } = await chrome.storage.local.get('speakerAliases');
             const formattedText = await formatTranscript(response.transcriptArray, speakerAliases, copyType);
             await navigator.clipboard.writeText(formattedText);
             UI_ELEMENTS.statusMessage.textContent = "Copied to clipboard!";
